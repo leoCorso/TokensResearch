@@ -15,7 +15,6 @@ export class Login implements OnInit {
   public returnUrl: string = '/';
   private router = inject(Router);
   private activatedRoute = inject(ActivatedRoute);
-
   public loginForm = new FormGroup({
     username: new FormControl<string | null>(null, [Validators.required]),
     password: new FormControl<string | null>(null, [Validators.required])
@@ -32,7 +31,7 @@ export class Login implements OnInit {
     };
     this.authService.login(loginRequest).subscribe({
       next: () => {
-        console.log(`Return Url: ${this.returnUrl}`)
+        console.log(`Return Url: ${this.returnUrl}`);
         this.router.navigate([this.returnUrl]);
       }
     })

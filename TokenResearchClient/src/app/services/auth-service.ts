@@ -5,6 +5,7 @@ import { AuthenticationResponse } from '../interfaces/authentication-response';
 import { LoginRequest } from '../interfaces/login-request';
 import { environment } from '../../environments/environment.development';
 import { Router } from '@angular/router';
+import { InactivityService } from './inactivity-service';
 
 @Injectable({
   providedIn: 'root',
@@ -16,7 +17,15 @@ export class AuthService {
   private accessTokenKey = 'access_token';
   private accessTokenExpKey = 'access_token_exp';
   public refreshingToken = false;
-
+  private inactivityService = inject(InactivityService);
+  constructor(){
+    this.inactivityService.onIdleWarning$.subscribe(count => console.log(`Time ${count}`));
+    this.inactivityService.onTimeout$.subscribe(() => {
+      if(this.loggedIn()){
+        this.logout().pipe(finalize(() => this.inactivityService.stop())).subscribe();
+      }
+    });
+  }
   public initUser(): void {
     const hasToken = localStorage.getItem(this.accessTokenKey);
     if(hasToken){
@@ -32,7 +41,7 @@ export class AuthService {
       if(authResponse.success){
         this.loggedIn.set(true);
         this.storeAccessToken(authResponse);
-        this.router.navigate(['login']);
+        this.inactivityService.start();
       }
     }));
     return login;
