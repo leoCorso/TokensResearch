@@ -1,0 +1,6 @@
+<button (click)="requestSecureData()">Get info</button>
+<ul>
+    @for (info of secureInfo(); track $index) {
+        <li>info.name</li>
+    }
+</ul>

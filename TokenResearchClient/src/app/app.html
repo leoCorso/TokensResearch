@@ -1,0 +1,6 @@
+<main class="main">
+  <button [routerLink]="['']">Go home</button>
+  <button [routerLink]="['secure']">Go to secure</button>
+  <button (click)="toggleAuth()">{{ authService.loggedIn() ? 'Logout' : 'Login' }}</button>
+</main>
+<router-outlet />
